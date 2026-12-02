@@ -20,6 +20,8 @@ use App\Http\Controllers\Pengelola\ProductController as PengelolaProductControll
 use App\Http\Controllers\Pengelola\CustomerController as PengelolaCustomerController;
 use App\Http\Controllers\Pengelola\TransactionController;
 use App\Http\Controllers\Pengelola\SalesReportController;
+use App\Http\Controllers\Pelanggan\PaymentController as PelangganPaymentController;
+use App\Http\Controllers\Admin\ShipmentController;
 
 // HALAMAN AWAL
 Route::get('/', function () {
@@ -64,6 +66,17 @@ Route::prefix('admin')
         Route::resource('products', ProductController::class);
 
         Route::resource('customers', CustomerController::class);
+        // PEMBAYARAN
+        Route::get('/payments', [\App\Http\Controllers\Admin\PaymentController::class, 'index'])
+            ->name('payments.index');
+
+        Route::get('/payments/{payment}', [\App\Http\Controllers\Admin\PaymentController::class, 'show'])
+            ->name('payments.show');
+
+        Route::put('/payments/{payment}', [\App\Http\Controllers\Admin\PaymentController::class, 'update'])
+            ->name('payments.update');
+
+
         Route::get('/orders', [AdminOrderController::class, 'index'])
             ->name('orders.index');
 
@@ -72,6 +85,19 @@ Route::prefix('admin')
 
         Route::put('/orders/{order}', [AdminOrderController::class, 'update'])
             ->name('orders.update');
+
+        // PENGIRIMAN
+        Route::get('/shipments', [ShipmentController::class, 'index'])
+            ->name('shipments.index');
+
+        Route::get('/shipments/{shipment}', [ShipmentController::class, 'show'])
+            ->name('shipments.show');
+
+        Route::post('/orders/{order}/shipment', [ShipmentController::class, 'store'])
+            ->name('shipments.store');
+
+        Route::put('/shipments/{shipment}', [ShipmentController::class, 'update'])
+            ->name('shipments.update');
     });
 
 
@@ -117,6 +143,17 @@ Route::prefix('pelanggan')
         // DETAIL PESANAN
         Route::get('/pesanan/{order}', [OrderController::class, 'show'])
             ->name('orders.show');
+
+        // PEMBAYARAN
+        Route::get('/pesanan/{order}/pembayaran', [
+            PelangganPaymentController::class,
+            'show'
+        ])->name('payments.show');
+
+        Route::post('/pesanan/{order}/pembayaran', [
+            PelangganPaymentController::class,
+            'upload'
+        ])->name('payments.upload');
     });
 
 

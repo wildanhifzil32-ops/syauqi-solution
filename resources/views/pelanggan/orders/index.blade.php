@@ -93,10 +93,18 @@
                             </td>
 
                             <td>
+                                {{-- TOMBOL DETAIL --}}
                                 <a href="{{ route('pelanggan.orders.show', $order->id) }}"
-                                    class="btn btn-sm btn-primary">
+                                    class="btn btn-sm btn-primary mb-1">
                                     <i class="bi bi-eye"></i>
                                     Detail
+                                </a>
+
+                                {{-- TOMBOL PEMBAYARAN --}}
+                                <a href="{{ route('pelanggan.payments.show', $order->id) }}"
+                                    class="btn btn-sm btn-success mb-1">
+                                    <i class="bi bi-credit-card"></i>
+                                    Bayar Sekarang
                                 </a>
                             </td>
                         </tr>

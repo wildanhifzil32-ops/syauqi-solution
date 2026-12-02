@@ -163,12 +163,14 @@
                     Pesanan
                 </a>
 
-                <a href="#">
+                <a href="{{ route('admin.payments.index') }}"
+                    class="{{ request()->routeIs('admin.payments.*') ? 'active' : '' }}">
                     <i class="bi bi-credit-card"></i>
                     Pembayaran
                 </a>
 
-                <a href="#">
+                <a href="{{ route('admin.shipments.index') }}"
+                    class="{{ request()->routeIs('admin.shipments.*') ? 'active' : '' }}">
                     <i class="bi bi-truck"></i>
                     Pengiriman
                 </a>

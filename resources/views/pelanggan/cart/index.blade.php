@@ -249,16 +249,11 @@
                                 Lanjut Belanja
                             </a>
 
-                            <button type="button"
-                                class="btn btn-success w-100"
-                                disabled>
+                            <a href="{{ route('pelanggan.checkout.index') }}"
+                                class="btn btn-success w-100">
                                 <i class="bi bi-credit-card me-1"></i>
-                                Checkout (Segera Hadir)
-                            </button>
-
-                            <small class="text-muted d-block text-center mt-2">
-                                Fitur checkout akan diaktifkan pada tahap berikutnya.
-                            </small>
+                                Checkout Sekarang
+                            </a>
 
                         </div>
 

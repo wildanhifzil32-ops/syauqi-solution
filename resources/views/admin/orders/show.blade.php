@@ -158,6 +158,94 @@
                 </div>
             </div>
 
+            {{-- KELOLA PENGIRIMAN --}}
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white fw-bold">
+                    <i class="bi bi-truck"></i> Informasi Pengiriman
+                </div>
+
+                <div class="card-body">
+
+                    @if($order->shipment)
+
+                    <div class="alert alert-success">
+                        Pengiriman untuk pesanan ini sudah dibuat.
+                    </div>
+
+                    <a href="{{ route('admin.shipments.show', $order->shipment->id) }}"
+                        class="btn btn-primary w-100">
+                        <i class="bi bi-eye"></i> Lihat Detail Pengiriman
+                    </a>
+
+                    @elseif($order->payment && $order->payment->status === 'Dibayar')
+
+                    <p class="text-muted">
+                        Pembayaran sudah dikonfirmasi.
+                        Silakan buat data pengiriman.
+                    </p>
+
+                    <form action="{{ route('admin.shipments.store', ['order' => $order->id]) }}" method="POST">
+                        @csrf
+
+                        <input type="hidden" name="order_id"
+                            value="{{ $order->id }}">
+
+                        <div class="mb-3">
+                            <label class="form-label">Kurir</label>
+                            <select name="courier" class="form-select" required>
+                                <option value="">Pilih Kurir</option>
+                                <option value="JNE">JNE</option>
+                                <option value="J&T Express">J&T Express</option>
+                                <option value="SiCepat">SiCepat</option>
+                                <option value="Pos Indonesia">Pos Indonesia</option>
+                                <option value="Anteraja">Anteraja</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Nomor Resi</label>
+                            <input type="text"
+                                name="tracking_number"
+                                class="form-control"
+                                placeholder="Masukkan nomor resi">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Status Pengiriman</label>
+                            <select name="status" class="form-select" required>
+                                <option value="Menunggu Pengiriman">
+                                    Menunggu Pengiriman
+                                </option>
+                                <option value="Dikirim">Dikirim</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Catatan</label>
+                            <textarea name="notes"
+                                class="form-control"
+                                rows="3"
+                                placeholder="Catatan pengiriman (opsional)"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-truck"></i>
+                            Buat Pengiriman
+                        </button>
+                    </form>
+
+                    @else
+
+                    <div class="alert alert-warning mb-0">
+                        Pesanan belum memiliki pembayaran yang dikonfirmasi.
+                    </div>
+
+                    @endif
+
+                </div>
+            </div>
+
+
             <div class="card border-0 shadow-sm">
                 <div class="card-header bg-white fw-bold">
                     Ubah Status Pesanan

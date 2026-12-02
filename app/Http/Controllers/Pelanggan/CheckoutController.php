@@ -109,6 +109,13 @@ class CheckoutController extends Controller
                     'status' => 'Menunggu',
                 ]);
 
+                // Membuat data pembayaran otomatis
+                $order->payment()->create([
+                    'payment_method' => 'Transfer Bank',
+                    'amount' => $total,
+                    'status' => 'Belum Dibayar',
+                ]);
+
                 foreach ($orderItems as $data) {
 
                     $product = $data['product'];
