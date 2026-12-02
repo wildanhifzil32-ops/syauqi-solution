@@ -16,7 +16,10 @@ use App\Http\Controllers\Pelanggan\CartController;
 use App\Http\Controllers\Pelanggan\CheckoutController;
 use App\Http\Controllers\Pelanggan\OrderController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
-
+use App\Http\Controllers\Pengelola\ProductController as PengelolaProductController;
+use App\Http\Controllers\Pengelola\CustomerController as PengelolaCustomerController;
+use App\Http\Controllers\Pengelola\TransactionController;
+use App\Http\Controllers\Pengelola\SalesReportController;
 
 // HALAMAN AWAL
 Route::get('/', function () {
@@ -61,16 +64,16 @@ Route::prefix('admin')
         Route::resource('products', ProductController::class);
 
         Route::resource('customers', CustomerController::class);
-    Route::get('/orders', [AdminOrderController::class, 'index'])
-        ->name('orders.index');
+        Route::get('/orders', [AdminOrderController::class, 'index'])
+            ->name('orders.index');
 
-    Route::get('/orders/{order}', [AdminOrderController::class, 'show'])
-        ->name('orders.show');
+        Route::get('/orders/{order}', [AdminOrderController::class, 'show'])
+            ->name('orders.show');
 
-    Route::put('/orders/{order}', [AdminOrderController::class, 'update'])
-        ->name('orders.update');
+        Route::put('/orders/{order}', [AdminOrderController::class, 'update'])
+            ->name('orders.update');
     });
-    
+
 
 
 // FITUR PELANGGAN
@@ -117,12 +120,33 @@ Route::prefix('pelanggan')
     });
 
 
+
 // FITUR PENGELOLA
 Route::prefix('pengelola')
     ->name('pengelola.')
     ->middleware(['auth', 'role:pengelola'])
     ->group(function () {
 
+        // DASHBOARD
         Route::get('/dashboard', [PengelolaDashboard::class, 'index'])
             ->name('dashboard');
+
+        // DATA PRODUK
+        Route::get('/products', [PengelolaProductController::class, 'index'])
+            ->name('products.index');
+
+        // DATA PELANGGAN
+        Route::get('/customers', [PengelolaCustomerController::class, 'index'])
+            ->name('customers.index');
+
+        // DATA TRANSAKSI
+        Route::get('/transactions', [TransactionController::class, 'index'])
+            ->name('transactions.index');
+
+        Route::get('/transactions/{order}', [TransactionController::class, 'show'])
+            ->name('transactions.show');
+
+        // LAPORAN PENJUALAN
+        Route::get('/sales-report', [SalesReportController::class, 'index'])
+            ->name('sales-report.index');
     });

@@ -200,29 +200,29 @@
                     Profil Saya
                 </a>
 
+
                 @elseif($role == 'pengelola')
 
-                <!-- MENU PENGELOLA -->
-
-                <a href="#">
-                    <i class="bi bi-box-seam"></i>
-                    Data Produk
+                <a href="{{ route('pengelola.products.index') }}"
+                    class="{{ request()->routeIs('pengelola.products.*') ? 'active' : '' }}">
+                    <i class="bi bi-box-seam"></i> Data Produk
                 </a>
 
-                <a href="#">
-                    <i class="bi bi-people"></i>
-                    Data Pelanggan
+                <a href="{{ route('pengelola.customers.index') }}"
+                    class="{{ request()->routeIs('pengelola.customers.*') ? 'active' : '' }}">
+                    <i class="bi bi-people"></i> Data Pelanggan
                 </a>
 
-                <a href="#">
-                    <i class="bi bi-receipt"></i>
-                    Data Transaksi
+                <a href="{{ route('pengelola.transactions.index') }}"
+                    class="{{ request()->routeIs('pengelola.transactions.*') ? 'active' : '' }}">
+                    <i class="bi bi-receipt"></i> Data Transaksi
                 </a>
 
-                <a href="#">
-                    <i class="bi bi-bar-chart-line"></i>
-                    Laporan Penjualan
+                <a href="{{ route('pengelola.sales-report.index') }}"
+                    class="{{ request()->routeIs('pengelola.sales-report.*') ? 'active' : '' }}">
+                    <i class="bi bi-graph-up"></i> Laporan Penjualan
                 </a>
+
 
                 @endif
 
