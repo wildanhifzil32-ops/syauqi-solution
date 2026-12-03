@@ -52,6 +52,7 @@ class ShipmentController extends Controller
     }
 
     // Memperbarui pengiriman
+
     public function update(Request $request, Shipment $shipment)
     {
         $validated = $request->validate([
@@ -61,11 +62,19 @@ class ShipmentController extends Controller
             'notes' => 'nullable|string|max:1000',
         ]);
 
-        if ($validated['status'] === 'Dikirim' && !$shipment->shipped_at) {
+        // Otomatis mencatat tanggal pengiriman
+        if (
+            in_array($validated['status'], ['Dikirim', 'Dalam Perjalanan', 'Diterima'])
+            && !$shipment->shipped_at
+        ) {
             $validated['shipped_at'] = now();
         }
 
-        if ($validated['status'] === 'Diterima' && !$shipment->delivered_at) {
+        // Otomatis mencatat tanggal diterima
+        if (
+            $validated['status'] === 'Diterima'
+            && !$shipment->delivered_at
+        ) {
             $validated['delivered_at'] = now();
         }
 
@@ -74,5 +83,15 @@ class ShipmentController extends Controller
         return redirect()
             ->route('admin.shipments.show', $shipment->id)
             ->with('success', 'Data pengiriman berhasil diperbarui!');
+    }
+
+    // Menghapus pengiriman
+    public function destroy(Shipment $shipment)
+    {
+        $shipment->delete();
+
+        return redirect()
+            ->route('admin.shipments.index')
+            ->with('success', 'Data pengiriman berhasil dihapus!');
     }
 }
