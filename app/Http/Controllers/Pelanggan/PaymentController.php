@@ -69,4 +69,26 @@ class PaymentController extends Controller
             'Bukti pembayaran berhasil diunggah!'
         );
     }
+
+    // CETAK STRUK PEMBAYARAN
+    public function receipt(Order $order)
+    {
+        abort_unless($order->user_id === Auth::id(), 403);
+
+        $order->load(['items', 'payment', 'user']);
+
+        abort_if(!$order->payment, 404);
+
+        abort_unless(
+            $order->payment->status === 'Dibayar',
+            403,
+            'Struk hanya tersedia setelah pembayaran dikonfirmasi.'
+        );
+
+        return view('pelanggan.payments.receipt', [
+            'order' => $order,
+            'payment' => $order->payment,
+            'role' => 'pelanggan'
+        ]);
+    }
 }

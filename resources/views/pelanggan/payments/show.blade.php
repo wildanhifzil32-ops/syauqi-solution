@@ -76,6 +76,17 @@
                 </div>
             </div>
 
+            {{-- TOMBOL CETAK STRUK --}}
+            @if($payment->status === 'Dibayar')
+            <div class="mt-3">
+                <a href="{{ route('pelanggan.payments.receipt', $order->id) }}"
+                    class="btn btn-success w-100">
+                    <i class="bi bi-printer"></i>
+                    Cetak Struk Pembayaran
+                </a>
+            </div>
+            @endif
+
             @if($payment->proof_image)
             <div class="card border-0 shadow-sm mt-4">
                 <div class="card-header bg-white">
@@ -107,6 +118,20 @@
                     <div class="alert alert-success">
                         <i class="bi bi-check-circle-fill"></i>
                         Pembayaran Anda telah dikonfirmasi oleh admin.
+                        <hr>
+
+                        <p class="mb-3">
+                            Terima kasih telah berbelanja di Syauqi Solution.
+                            Struk pembayaran Anda sudah tersedia.
+                        </p>
+
+                        <a href="{{ route('pelanggan.payments.receipt', $order->id) }}"
+                            target="_blank"
+                            class="btn btn-success w-100">
+
+                            <i class="bi bi-printer me-2"></i>
+                            Cetak Struk Pembayaran
+                        </a>
                     </div>
 
                     @elseif($payment->status === 'Menunggu Verifikasi')

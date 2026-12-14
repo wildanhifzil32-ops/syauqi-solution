@@ -197,9 +197,13 @@
                     Riwayat Pesanan
                 </a>
 
-                <a href="#">
+                <!-- PROFIL SEMUA ROLE -->
+                <a href="{{ route('profile.edit') }}"
+                    class="{{ request()->routeIs('profile.*') ? 'active' : '' }}">
+
                     <i class="bi bi-person-circle"></i>
                     Profil Saya
+
                 </a>
 
 
@@ -230,6 +234,10 @@
 
                 <hr class="border-secondary">
 
+
+
+                @auth
+
                 <!-- INFORMASI AKUN -->
                 <div class="text-white small mb-2">
                     <i class="bi bi-person-circle me-2"></i>
@@ -241,18 +249,33 @@
                 </div>
 
                 <!-- LOGOUT -->
-                <form action="{{ route('logout') }}"
-                    method="POST"
+                <form action="{{ route('logout') }}" method="POST"
                     onsubmit="return confirm('Apakah Anda yakin ingin logout?')">
-
                     @csrf
-
                     <button type="submit" class="logout-btn">
                         <i class="bi bi-box-arrow-right me-2"></i>
                         Logout
                     </button>
-
                 </form>
+
+                @else
+
+                <!-- AKUN PENGUNJUNG -->
+                <div class="text-white small mb-3">
+                    <i class="bi bi-person-circle me-2"></i>
+                    Pengunjung
+                </div>
+
+                <a href="{{ route('login') }}" class="btn btn-primary w-100 mb-2">
+                    Login
+                </a>
+
+                <a href="{{ route('register') }}" class="btn btn-outline-light w-100">
+                    Daftar Akun
+                </a>
+
+                @endauth
+
 
             </div>
 

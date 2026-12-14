@@ -22,12 +22,22 @@ use App\Http\Controllers\Pengelola\TransactionController;
 use App\Http\Controllers\Pengelola\SalesReportController;
 use App\Http\Controllers\Pelanggan\PaymentController as PelangganPaymentController;
 use App\Http\Controllers\Admin\ShipmentController;
+use App\Http\Controllers\GuestCartController;
+use App\Http\Controllers\ProfileController;
 
-// HALAMAN AWAL
-Route::get('/', function () {
-    return redirect()->route('login');
-});
+// HALAMAN UTAMA TOKO (TANPA LOGIN)
+Route::get('/', [\App\Http\Controllers\HomeController::class, 'index'])
+    ->name('home');
 
+// KERANJANG PENGUNJUNG
+Route::get('/keranjang', [GuestCartController::class, 'index'])
+    ->name('guest.cart.index');
+
+Route::post('/keranjang', [GuestCartController::class, 'store'])
+    ->name('guest.cart.store');
+
+Route::delete('/keranjang/{id}', [GuestCartController::class, 'destroy'])
+    ->name('guest.cart.destroy');
 
 // LOGIN DAN REGISTER
 Route::middleware('guest')->group(function () {
@@ -51,6 +61,25 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
+// PROFIL SEMUA ROLE
+Route::middleware('auth')->group(function () {
+
+    // Halaman profil
+    Route::get('/profil', [ProfileController::class, 'edit'])
+        ->name('profile.edit');
+
+    // Simpan perubahan profil
+    Route::put('/profil', [ProfileController::class, 'update'])
+        ->name('profile.update');
+
+    // Halaman ganti password
+    Route::get('/profil/password', [ProfileController::class, 'password'])
+        ->name('profile.password');
+
+    // Proses ganti password
+    Route::put('/profil/password', [ProfileController::class, 'updatePassword'])
+        ->name('profile.password.update');
+});
 
 // FITUR ADMIN
 Route::prefix('admin')
@@ -154,6 +183,12 @@ Route::prefix('pelanggan')
             PelangganPaymentController::class,
             'upload'
         ])->name('payments.upload');
+
+        // CETAK STRUK PEMBAYARAN
+        Route::get('/pesanan/{order}/struk', [
+            PelangganPaymentController::class,
+            'receipt'
+        ])->name('payments.receipt');
     });
 
 

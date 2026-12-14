@@ -68,8 +68,13 @@ class AuthController extends Controller
 
             return match ($user->role) {
                 'admin' => redirect()->route('admin.dashboard'),
+
                 'pengelola' => redirect()->route('pengelola.dashboard'),
-                'pelanggan' => redirect()->route('pelanggan.dashboard'),
+
+                'pelanggan' => redirect()->intended(
+                    route('pelanggan.dashboard')
+                ),
+
                 default => tap(
                     Auth::logout(),
                     fn() => $request->session()->invalidate()
